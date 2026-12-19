@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Secret Wars Is Coming</title>
+<meta name="claude:search" content="A fan countdown page for Avengers: Secret Wars, releasing December 17, 2027. A full-screen image of Doctor Doom on his throne fills the screen, with live months, days, hours, minutes and seconds counting down in front. Also known as Secret Wars countdown timer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b0b0d;--fg:#fff;--muted:#ddd;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Montserrat","Century Gothic",Futura,"Trebuchet MS",sans-serif;overflow:hidden;position:relative}
+.bg{position:fixed;inset:0;background:url(bg.jpg) 44% 15%/cover no-repeat}
+.vig{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15),transparent 30%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.85))}
+.wrap{position:fixed;left:0;right:0;top:58%;text-align:center;padding:0 12px}
+h1{margin:0 0 .6vw;font-weight:600;letter-spacing:.16em;font-size:clamp(15px,2.2vw,34px);text-transform:uppercase;text-shadow:0 2px 18px #000,0 0 4px rgba(0,0,0,.6)}
+.row{display:flex;justify-content:center;align-items:flex-start}
+.cell{position:relative;width:clamp(56px,9vw,140px)}
+.cell:not(:last-child)::after{content:":";position:absolute;right:0;top:0;transform:translateX(50%);font-size:clamp(28px,4.6vw,76px);font-weight:500;line-height:1.1;text-shadow:0 2px 20px #000}
+.num{font-size:clamp(28px,4.6vw,76px);font-weight:500;letter-spacing:.1em;line-height:1.1;text-shadow:0 2px 20px #000,0 0 5px rgba(0,0,0,.6)}
+.lbl{font-size:clamp(8px,.85vw,13px);letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-top:.3vw}
+@media (max-width:640px){.cell{width:17vw}.num,.cell:not(:last-child)::after{font-size:8vw}h1{font-size:4vw}.lbl{font-size:2.2vw}.wrap{top:56%}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="vig"></div>
+<div class="wrap">
+<h1>Secret Wars is coming</h1>
+<div class="row" role="timer" aria-label="Countdown to Avengers: Secret Wars">
+<div class="cell"><div class="num" id="mo">00</div><div class="lbl">Months</div></div>
+<div class="cell"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
+<div class="cell"><div class="num" id="h">00</div><div class="lbl">Hours</div></div>
+<div class="cell"><div class="num" id="m">00</div><div class="lbl">Minutes</div></div>
+<div class="cell"><div class="num" id="s">00</div><div class="lbl">Seconds</div></div>
+</div>
+</div>
+<script>
+(function(){
+  var TARGET = new Date(2027,11,17,0,0,0);
+  function pad(n){return n<10?"0"+n:""+n;}
+  function mk(now,mo){return new Date(now.getFullYear(),now.getMonth()+mo,now.getDate(),now.getHours(),now.getMinutes(),now.getSeconds());}
+  function set(a){["mo","d","h","m","s"].forEach(function(id,i){document.getElementById(id).textContent=pad(a[i]);});}
+  function tick(){
+    var now = new Date();
+    if (now >= TARGET){ set([0,0,0,0,0]); return; }
+    var mo = (TARGET.getFullYear()-now.getFullYear())*12 + (TARGET.getMonth()-now.getMonth());
+    var t = mk(now,mo);
+    while (t > TARGET){ mo--; t = mk(now,mo); }
+    var rest = Math.floor((TARGET - t)/1000);
+    var d = Math.floor(rest/86400); rest -= d*86400;
+    var h = Math.floor(rest/3600); rest -= h*3600;
+    var m = Math.floor(rest/60); rest -= m*60;
+    set([mo,d,h,m,rest]);
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
