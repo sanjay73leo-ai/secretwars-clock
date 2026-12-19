@@ -10,6 +10,10 @@
 <meta property="og:url" content="https://sanjay73leo-ai.github.io/secretwars-clock/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap">
 <style>
@@ -59,10 +63,11 @@ body.here #sub{display:block}
 <a class="btn" href="theories.html" style="text-decoration:none">Theories</a>
 <a class="btn" href="timeline.html" style="text-decoration:none">Timeline</a>
 <a class="btn" href="cast.html" style="text-decoration:none">Cast</a>
+<a class="btn" href="compare.html" style="text-decoration:none">Compare</a>
 </div>
 <script>
 (function(){
-  var TARGET = new Date(2027,11,17,0,0,0);
+  var TARGET = new Date("2027-12-17T00:00:00+05:30"); // same moment for everyone (midnight IST)
   function pad(n){return n<10?"0"+n:""+n;}
   function mk(now,mo){return new Date(now.getFullYear(),now.getMonth()+mo,now.getDate(),now.getHours(),now.getMinutes(),now.getSeconds());}
   function set(a){["mo","d","h","m","s"].forEach(function(id,i){document.getElementById(id).textContent=pad(a[i]);});}
