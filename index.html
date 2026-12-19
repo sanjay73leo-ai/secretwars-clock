@@ -25,11 +25,16 @@ h1{margin:0 0 .6vw;font-weight:600;letter-spacing:.16em;font-size:clamp(15px,2.2
 .cell:not(:last-child)::after{content:":";position:absolute;right:0;top:0;transform:translateX(50%);font-size:clamp(28px,4.6vw,76px);font-weight:500;line-height:1.1;text-shadow:0 2px 20px #000}
 .num{font-size:clamp(28px,4.6vw,76px);font-weight:500;letter-spacing:.1em;line-height:1.1;text-shadow:0 2px 20px #000,0 0 5px rgba(0,0,0,.6)}
 .lbl{font-size:clamp(8px,.85vw,13px);letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-top:.3vw}
-.btns{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px}
+.btns{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;padding:0 12px}
 .btn{font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 16px;cursor:pointer;backdrop-filter:blur(6px)}
 .btn:hover{background:rgba(255,255,255,.18)}
 .btn.on{background:rgba(255,255,255,.9);color:#000}
-@media (max-width:640px){.cell{width:17vw}.num,.cell:not(:last-child)::after{font-size:8vw}h1{font-size:4vw}.lbl{font-size:2.2vw}.wrap{top:56%}}
+@keyframes glow{0%,100%{text-shadow:0 0 12px #d9a441,0 2px 18px #000}50%{text-shadow:0 0 36px #d9a441,0 0 8px #fff,0 2px 18px #000}}
+body.here h1{font-size:clamp(24px,5vw,64px);color:#f2c566;animation:glow 2.2s ease-in-out infinite}
+body.here .row{display:none}
+#sub{display:none;margin:10px 0 0;font-size:clamp(12px,1.4vw,20px);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 14px #000}
+body.here #sub{display:block}
+@media (max-width:640px){.btn{font-size:10px;letter-spacing:.1em;padding:8px 13px}.cell{width:17vw}.num,.cell:not(:last-child)::after{font-size:8vw}h1{font-size:4vw}.lbl{font-size:2.2vw}.wrap{top:56%}}
 </style>
 </head>
 <body>
@@ -37,6 +42,7 @@ h1{margin:0 0 .6vw;font-weight:600;letter-spacing:.16em;font-size:clamp(15px,2.2
 <div class="vig"></div>
 <div class="wrap">
 <h1 id="ttl">Secret Wars is coming</h1>
+<p id="sub">The wait is over. See it in theaters.</p>
 <div class="row" role="timer" aria-label="Countdown to Avengers: Secret Wars">
 <div class="cell"><div class="num" id="mo">00</div><div class="lbl">Months</div></div>
 <div class="cell"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
@@ -50,6 +56,7 @@ h1{margin:0 0 .6vw;font-weight:600;letter-spacing:.16em;font-size:clamp(15px,2.2
 <button class="btn" id="share" type="button">Share</button>
 <a class="btn" href="theories.html" style="text-decoration:none">Theories</a>
 <a class="btn" href="timeline.html" style="text-decoration:none">Timeline</a>
+<a class="btn" href="cast.html" style="text-decoration:none">Cast</a>
 </div>
 <script>
 (function(){
@@ -59,7 +66,7 @@ h1{margin:0 0 .6vw;font-weight:600;letter-spacing:.16em;font-size:clamp(15px,2.2
   function set(a){["mo","d","h","m","s"].forEach(function(id,i){document.getElementById(id).textContent=pad(a[i]);});}
   function tick(){
     var now = new Date();
-    if (now >= TARGET){ set([0,0,0,0,0]); document.getElementById("ttl").textContent = "Secret Wars is here"; return; }
+    if (now >= TARGET){ set([0,0,0,0,0]); document.getElementById("ttl").textContent = "Secret Wars is here"; document.body.classList.add("here"); return; }
     var mo = (TARGET.getFullYear()-now.getFullYear())*12 + (TARGET.getMonth()-now.getMonth());
     var t = mk(now,mo);
     while (t > TARGET){ mo--; t = mk(now,mo); }
